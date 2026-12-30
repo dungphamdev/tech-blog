@@ -41,7 +41,7 @@ a redirect or documented migration path before release.
 - Markdown and MDX are the required formats for article content.
 - Giscus is the required comment system.
 - GitHub Actions is the required CI/CD system.
-- GitHub Pages is the required hosting platform.
+- The site is hosted on the VM in the Cloud-Iac repo and published by GitHub Actions through the `live` branch.
 
 ## Business Rules
 

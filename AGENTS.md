@@ -2,7 +2,7 @@
 
 This is a static technical blog. Follow `.specify/memory/constitution.md` for governance:
 
-- Use Astro, TypeScript, Markdown/MDX, Giscus, GitHub Actions, and GitHub Pages.
+- Use Astro, TypeScript, Markdown/MDX, Giscus, and GitHub Actions. It is hosted on a VM (see README).
 - Prefer static generation and portable version-controlled content.
 - Avoid adding a database unless a feature truly requires it.
 - Minimize client-side JavaScript.

@@ -2,7 +2,7 @@
 
 A personal coding blog.
 
-Live site: [https://dungphamdev.github.io/tech-blog/](https://dungphamdev.github.io/tech-blog/)
+Live site: [https://blog.lazycapy.dev/](https://blog.lazycapy.dev/)
 
 ## Purpose
 
@@ -17,11 +17,11 @@ The goal is to compare how each tool helps plan, build, verify, and archive chan
 
 ## Deployment
 
-The blog is deployed to GitHub Pages with GitHub Actions.
+Push to `master` to publish. GitHub Actions checks and builds the blog and updates the `live` branch, which the server publishes. Do not edit `live` by hand.
 
 Production URL:
 
-[https://dungphamdev.github.io/tech-blog/](https://dungphamdev.github.io/tech-blog/)
+[https://blog.lazycapy.dev/](https://blog.lazycapy.dev/)
 
 
 ## Project Structure

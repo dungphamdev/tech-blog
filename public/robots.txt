@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dungpt.github.io/tech-blog/sitemap-index.xml
+Sitemap: https://blog.lazycapy.dev/sitemap-index.xml
