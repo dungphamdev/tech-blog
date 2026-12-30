@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://blog.lazycapy.dev/vi/blog/generic-repository-pattern-dotnet"><link rel="alternate" hreflang="en" href="https://blog.lazycapy.dev/en/blog/generic-repository-pattern-dotnet"><link rel="alternate" hreflang="vi" href="https://blog.lazycapy.dev/vi/blog/generic-repository-pattern-dotnet"><meta name="generator" content="Astro v7.2.2"><title>Generic Repository Pattern trong .NET | Tech Blog</title><meta name="description" content="Goc nhin thuc te ve luc generic repository huu ich, luc no can tro, va cach giu abstraction trung thuc."><meta property="og:title" content="Generic Repository Pattern trong .NET | Tech Blog"><meta property="og:description" content="Goc nhin thuc te ve luc generic repository huu ich, luc no can tro, va cach giu abstraction trung thuc."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.lazycapy.dev/vi/blog/generic-repository-pattern-dotnet"><meta name="twitter:card" content="summary_large_image"><script>
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Dxj9e1Ku.css"><style>.callout[data-astro-cid-lnlu5god]{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:8px;margin:1.5rem 0;padding:1rem}.callout[data-astro-cid-lnlu5god] strong[data-astro-cid-lnlu5god]{margin-bottom:.25rem;display:block}
+</style></head><body><header class="site-header sticky top-0 z-20 border-b bg-[color:var(--surface)]/95 backdrop-blur" style="border-color: var(--line)"><nav class="container flex min-h-16 items-center justify-between gap-4 md:min-h-[4.5rem]"><a href="/vi" class="font-semibold tracking-tight">Tech Blog</a><div class="flex items-center gap-3 md:gap-4"><button class="menu-button rounded-md border px-3 py-2 text-sm md:hidden" style="border-color: var(--line)" aria-expanded="false" aria-controls="site-menu">Menu</button><div id="site-menu" class="hidden items-center gap-5 text-sm font-medium md:flex"><a href="/vi/blog">Blog</a><a href="/vi/tags/dotnet">Topics</a><a href="/vi/about">About</a><a class="rounded-md border px-2 py-1 text-xs uppercase" style="border-color: var(--line)" href="/en/blog/generic-repository-pattern-dotnet" aria-label="Switch to English">en</a></div><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme"><span class="theme-toggle__label theme-toggle__label--light">Light</span><span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"><span class="theme-toggle__icon theme-toggle__icon--sun"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.75v2.5M12 18.75v2.5M21.25 12h-2.5M5.25 12h-2.5M18.54 5.46l-1.77 1.77M7.23 16.77l-1.77 1.77M18.54 18.54l-1.77-1.77M7.23 7.23 5.46 5.46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path></svg></span><span class="theme-toggle__icon theme-toggle__icon--moon"><svg viewBox="0 0 24 24" focusable="false"><path d="M15.2 2.6a8.9 8.9 0 1 0 6.2 13.8A9.8 9.8 0 0 1 15.2 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path></svg></span></span></span><span class="theme-toggle__label theme-toggle__label--dark">Dark</span><span class="sr-only theme-toggle__text">Toggle color theme</span></button><script type="module">var e=e=>{let t=document.documentElement.classList.contains(`dark`);e.setAttribute(`aria-pressed`,String(t)),e.setAttribute(`aria-label`,t?`Switch to light mode`:`Switch to dark mode`),e.dataset.theme=t?`dark`:`light`};document.querySelectorAll(`.theme-toggle`).forEach(t=>{e(t),t.addEventListener(`click`,()=>{let n=document.documentElement,r=n.classList.contains(`dark`)?`light`:`dark`;n.classList.toggle(`dark`,r===`dark`),localStorage.setItem(`theme`,r),e(t)})});</script></div></nav></header><script type="module">var e=document.querySelector(`.menu-button`),t=document.querySelector(`#site-menu`);e?.addEventListener(`click`,()=>{let n=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!n)),t?.classList.toggle(`hidden`,n),t?.classList.toggle(`flex`,!n),t?.classList.toggle(`absolute`,!n),t?.classList.toggle(`right-4`,!n),t?.classList.toggle(`top-16`,!n),t?.classList.toggle(`flex-col`,!n),t?.classList.toggle(`items-start`,!n),t?.classList.toggle(`border`,!n),t?.classList.toggle(`rounded-xl`,!n),t?.classList.toggle(`p-4`,!n),t?.classList.toggle(`bg-[color:var(--surface)]`,!n)});</script><main><article class="container py-10 md:py-14"><header class="max-w-[780px]"><p class="text-sm font-semibold uppercase tracking-wide" style="color: var(--accent)">dotnet</p><h1 class="mt-3 text-4xl font-bold leading-tight md:text-6xl">Generic Repository Pattern trong .NET</h1><p class="mt-5 text-xl" style="color: var(--muted)">Goc nhin thuc te ve luc generic repository huu ich, luc no can tro, va cach giu abstraction trung thuc.</p><div class="mt-5 flex flex-wrap gap-x-3 gap-y-2 text-sm" style="color: var(--muted)"><span>15 thg 8, 2026</span><span>Updated 15 thg 8, 2026</span><span>2 min read</span></div><div class="mt-5 flex flex-wrap gap-2"><a class="rounded-full border px-3 py-1 text-sm" style="border-color: var(--line)" href="/vi/tags/dotnet">dotnet</a><a class="rounded-full border px-3 py-1 text-sm" style="border-color: var(--line)" href="/vi/tags/csharp">csharp</a><a class="rounded-full border px-3 py-1 text-sm" style="border-color: var(--line)" href="/vi/tags/architecture">architecture</a></div></header><div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]"><div class="prose max-w-[780px]"><p>Generic repository pattern huu ich khi no bao ve application code khoi cac chi tiet persistence lap lai. No tro nen co hai khi che giau hanh vi truy van quan trong hoac lap lai nhung viec Entity Framework da lam tot.</p>
+<p><img src="/_astro/architecture.DOIb15kk_27Tx4j.svg" alt="Repository architecture" loading="lazy" decoding="async" width="960" height="360"></p>
+<h2 id="hinh-dang-cua-pattern"><a class="heading-anchor" aria-label="Link to section" href="#hinh-dang-cua-pattern">Hinh Dang Cua Pattern</a></h2>
+<p>Mot repository interface nho thuong chi bat dau voi cac thao tac ma hau het aggregate that su dung chung.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto;white-space:pre-wrap;word-wrap:break-word" tabindex="0" data-language="csharp"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> IRepository</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    where</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="color:#D73A49;--shiki-dark:#F97583">class</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    Task</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">?&gt; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">GetByIdAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Guid</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cancellationToken</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    Task</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AddAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> aggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cancellationToken</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    void</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Remove</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> aggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<aside class="callout callout-warning" data-astro-cid-lnlu5god><strong data-astro-cid-lnlu5god>Warning</strong><div data-astro-cid-lnlu5god><p>Dung them moi kieu query method chi vi mot aggregate nao do co the can ve sau.</p></div></aside>
+<h2 id="trien-khai"><a class="heading-anchor" aria-label="Link to section" href="#trien-khai">Trien Khai</a></h2>
+<p>Phan implementation nen mong. Entity Framework van chiu trach nhiem change tracking va sinh SQL.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto;white-space:pre-wrap;word-wrap:break-word" tabindex="0" data-language="csharp"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> sealed</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> EfRepository</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt; : </span><span style="color:#6F42C1;--shiki-dark:#B392F0">IRepository</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    where</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="color:#D73A49;--shiki-dark:#F97583">class</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppDbContext</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> dbContext</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> EfRepository</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AppDbContext</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> dbContext</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        this</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.dbContext </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dbContext;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Task</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">?&gt; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">GetByIdAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Guid</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cancellationToken</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dbContext.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Set</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">FindAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">([id], cancellationToken).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AsTask</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Task</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AddAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> aggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cancellationToken</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dbContext.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Set</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AddAsync</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(aggregate, cancellationToken).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AsTask</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> void</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Remove</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> aggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        dbContext.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Set</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">TAggregate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Remove</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(aggregate);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h2 id="ranh-gioi-query"><a class="heading-anchor" aria-label="Link to section" href="#ranh-gioi-query">Ranh Gioi Query</a></h2>
+<p>Generic repository khong nen ep cac truy van giau ngu nghia di qua nhung generic method kho doc. Voi cac truong hop doc du lieu nhieu, hay uu tien query ro rang.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8;overflow-x:auto;white-space:pre-wrap;word-wrap:break-word" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">select</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">Id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">OrderNumber</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">CreatedAt</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    sum</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">Quantity</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">UnitPrice</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">as</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Total</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Orders o</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">join</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> OrderItems i </span><span style="color:#D73A49;--shiki-dark:#F97583">on</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">OrderId</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">Id</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">where</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">CustomerId</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> @CustomerId</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">group by</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">Id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">OrderNumber</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">CreatedAt</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">order by</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> o</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">CreatedAt</span><span style="color:#D73A49;--shiki-dark:#F97583"> desc</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<h2 id="request-flow"><a class="heading-anchor" aria-label="Link to section" href="#request-flow">Request Flow</a></h2>
+<div class="mermaid">flowchart LR
+  Controller --&gt; Handler
+  Handler --&gt; Repository
+  Repository --&gt; DbContext
+  DbContext --&gt; SQL[(SQL Database)]</div><script type="module" src="/_astro/Mermaid.astro_astro_type_script_index_0_lang.CCc-5Vht.js"></script>
+<h2 id="quy-tac-thuc-te"><a class="heading-anchor" aria-label="Link to section" href="#quy-tac-thuc-te">Quy Tac Thuc Te</a></h2>
+<p>Dung generic repository cho viec load va persist aggregate mot cach nhat quan. Dung query object, specification, hoac read model truc tiep khi cau hoi mang tinh domain-specific.</p>
+<aside class="callout callout-tip" data-astro-cid-lnlu5god><strong data-astro-cid-lnlu5god>Tip</strong><div data-astro-cid-lnlu5god><p>Neu abstraction lam mot query don gian kho doc hon, abstraction do co le qua rong.</p></div></aside><section class="mt-10 border-t pt-8" style="border-color: var(--line)" aria-label="Comments"><div class="giscus"></div></section><script>(function(){const repo = "dungphamdev/tech-blog";
+const repoId = "R_kgDOT5zFzA";
+const category = "General";
+const categoryId = "DIC_kwDOT5zFzM4DDghx";
+const mapping = "specific";
+const term = "generic-repository-pattern-dotnet";
+const strict = "0";
+const reactionsEnabled = "1";
+const emitMetadata = "0";
+const inputPosition = "bottom";
+const loading = "lazy";
+const lang = "vi";
+const lightTheme = "light";
+const darkTheme = "dark";
+
+      const currentGiscusTheme = () => (document.documentElement.classList.contains('dark') ? darkTheme : lightTheme);
+
+      const mountGiscus = () => {
+        if (document.querySelector('script[src="https://giscus.app/client.js"]')) {
+          return;
+        }
+
+        const script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.setAttribute('data-repo', repo);
+        script.setAttribute('data-repo-id', repoId);
+        script.setAttribute('data-category', category);
+        script.setAttribute('data-category-id', categoryId);
+        script.setAttribute('data-mapping', mapping);
+        script.setAttribute('data-term', term);
+        script.setAttribute('data-strict', strict);
+        script.setAttribute('data-reactions-enabled', reactionsEnabled);
+        script.setAttribute('data-emit-metadata', emitMetadata);
+        script.setAttribute('data-input-position', inputPosition);
+        script.setAttribute('data-theme', currentGiscusTheme());
+        script.setAttribute('data-lang', lang);
+        script.setAttribute('data-loading', loading);
+        script.crossOrigin = 'anonymous';
+        script.async = true;
+
+        document.querySelector('.giscus')?.append(script);
+      };
+
+      const setGiscusTheme = () => {
+        const frame = document.querySelector('iframe.giscus-frame');
+        if (!frame?.contentWindow) {
+          return;
+        }
+
+        frame.contentWindow.postMessage(
+          {
+            giscus: {
+              setConfig: {
+                theme: currentGiscusTheme(),
+              },
+            },
+          },
+          'https://giscus.app',
+        );
+      };
+
+      const applyInitialGiscusTheme = (attempt = 0) => {
+        const frame = document.querySelector('iframe.giscus-frame');
+        if (frame) {
+          setGiscusTheme();
+          return;
+        }
+
+        if (attempt < 20) {
+          window.setTimeout(() => applyInitialGiscusTheme(attempt + 1), 250);
+        }
+      };
+
+      mountGiscus();
+      applyInitialGiscusTheme();
+
+      new MutationObserver(setGiscusTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    })();</script></div><aside class="hidden lg:block"><div class="sticky top-24 border-l pl-5 text-sm" style="border-color: var(--line)"><p class="mb-3 font-semibold">In this article</p><ol class="space-y-2" style="color: var(--muted)"><li class><a href="#hinh-dang-cua-pattern">Hinh Dang Cua Pattern</a></li><li class><a href="#trien-khai">Trien Khai</a></li><li class><a href="#ranh-gioi-query">Ranh Gioi Query</a></li><li class><a href="#request-flow">Request Flow</a></li><li class><a href="#quy-tac-thuc-te">Quy Tac Thuc Te</a></li></ol></div></aside></div></article></main><footer class="mt-16 border-t py-10 text-sm" style="border-color: var(--line); color: var(--muted)"><div class="container flex flex-col justify-between gap-4 md:flex-row"><p>&copy; 2026 Dung Pham. Built with Astro.</p><div class="flex gap-4"><a href="/rss.xml">RSS</a><a href="https://github.com/dungphamdev">GitHub</a><a href="https://www.linkedin.com/in/dungphamdev/">LinkedIn</a></div></div></footer></body></html>
